@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roteiro Moto — Cone Sul 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0d0d;
+    --paper: #111;
+    --card: #161616;
+    --border: #2a2a2a;
+    --accent: #e8a020;
+    --accent2: #c45c1a;
+    --text: #e8e4da;
+    --muted: #7a7468;
+    --road: #2e2e2e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    position: relative;
+    padding: 60px 40px 40px;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .header-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(232,160,32,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(196,92,26,0.06) 0%, transparent 50%),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 80px,
+        rgba(255,255,255,0.012) 80px,
+        rgba(255,255,255,0.012) 81px
+      );
+  }
+
+  .header-inner {
+    position: relative;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .tag::before {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 8vw, 96px);
+    line-height: 0.92;
+    letter-spacing: 0.01em;
+    color: var(--text);
+  }
+
+  h1 span {
+    color: var(--accent);
+  }
+
+  .subtitle {
+    margin-top: 20px;
+    font-size: 15px;
+    font-style: italic;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+  }
+
+  .meta-row {
+    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+
+  .meta-item {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .meta-item strong {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--text);
+    letter-spacing: 0.04em;
+  }
+
+  /* MAIN */
+  main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 20px 40px 80px;
+  }
+
+  /* SECTION TITLE */
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.25em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin: 48px 0 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ETAPAS */
+  .etapas {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .etapa {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 0 20px;
+    position: relative;
+  }
+
+  /* linha vertical */
+  .etapa:not(:last-child) .linha {
+    position: absolute;
+    left: 27px;
+    top: 36px;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent2), var(--border));
+    opacity: 0.5;
+  }
+
+  .etapa-num {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 10px;
+    z-index: 1;
+  }
+
+  .dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    background: var(--bg);
+    flex-shrink: 0;
+  }
+
+  .dot.highlight {
+    background: var(--accent);
+    box-shadow: 0 0 10px rgba(232,160,32,0.5);
+  }
+
+  .etapa-body {
+    padding: 10px 0 32px;
+  }
+
+  .etapa-header {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+
+  .etapa-trecho {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.04em;
+    color: var(--text);
+  }
+
+  .etapa-dias {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    background: rgba(232,160,32,0.1);
+    border: 1px solid rgba(232,160,32,0.2);
+    padding: 2px 8px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  .etapa-km {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .etapa-desc {
+    font-size: 15px;
+    color: #a09b92;
+    line-height: 1.65;
+    margin-top: 2px;
+  }
+
+  .etapa-dica {
+    margin-top: 8px;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--muted);
+    padding-left: 12px;
+    border-left: 2px solid var(--accent2);
+    opacity: 0.85;
+  }
+
+  .etapa-sleep {
+    margin-top: 8px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 2px;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    font-weight: 400;
+  }
+
+  .badge-camp { background: rgba(50,140,80,0.2); color: #6dbf88; border: 1px solid rgba(50,140,80,0.3); }
+  .badge-pousada { background: rgba(80,120,200,0.15); color: #7faee8; border: 1px solid rgba(80,120,200,0.25); }
+  .badge-hotel { background: rgba(180,130,40,0.15); color: #d4a847; border: 1px solid rgba(180,130,40,0.25); }
+
+  /* AVISO INVERNO */
+  .aviso {
+    background: rgba(196,92,26,0.08);
+    border: 1px solid rgba(196,92,26,0.25);
+    border-radius: 4px;
+    padding: 16px 20px;
+    margin: 32px 0;
+    font-size: 14px;
+    color: #c49a70;
+  }
+
+  .aviso strong {
+    color: var(--accent2);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  /* RESUMO */
+  .resumo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 12px;
+  }
+
+  .resumo-item {
+    background: var(--card);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .resumo-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .resumo-valor {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  .resumo-sub {
+    font-size: 12px;
+    font-style: italic;
+    color: var(--muted);
+  }
+
+  /* CHECKLIST */
+  .check-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  @media (max-width: 560px) {
+    .check-grid { grid-template-columns: 1fr; }
+    main { padding: 20px 20px 60px; }
+    header { padding: 40px 20px 30px; }
+  }
+
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: #a09b92;
+    padding: 10px 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+  }
+
+  .check-icon {
+    color: var(--accent);
+    font-size: 15px;
+    margin-top: 1px;
+    flex-shrink: 0;
+  }
+
+  /* PAÍSES */
+  .paises {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .pais-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    padding: 6px 14px;
+    border-radius: 2px;
+    letter-spacing: 0.06em;
+    color: var(--text);
+    background: var(--card);
+    border: 1px solid var(--border);
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 24px 40px;
+    text-align: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  /* Animações simples */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  header { animation: fadeUp 0.6s ease both; }
+  main { animation: fadeUp 0.6s 0.15s ease both; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-bg"></div>
+  <div class="header-inner">
+    <div class="tag">Planejamento de Viagem &nbsp;·&nbsp; 2026</div>
+    <h1>CONE<br><span>SUL</span><br>DE MOTO</h1>
+    <p class="subtitle">Florianópolis → Foz → Assunção → Resistência → Salta → Atacama → Santiago → Mendoza → Córdoba → Montevidéu → Punta del Este → Porto Alegre → Florianópolis</p>
+    <div class="meta-row">
+      <div class="meta-item"><span>Distância total</span><strong>~8.500 km</strong></div>
+      <div class="meta-item"><span>Duração estimada</span><strong>23–25 dias</strong></div>
+      <div class="meta-item"><span>Países</span><strong>5</strong></div>
+      <div class="meta-item"><span>Temporada</span><strong>Jun/Jul 2026</strong></div>
+      <div class="meta-item"><span>Ritmo</span><strong>7–8h/dia</strong></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- PAÍSES -->
+  <div class="section-title">Países cruzados</div>
+  <div class="paises">
+    <div class="pais-tag">🇧🇷 Brasil</div>
+    <div class="pais-tag">🇵🇾 Paraguai</div>
+    <div class="pais-tag">🇦🇷 Argentina</div>
+    <div class="pais-tag">🇨🇱 Chile</div>
+    <div class="pais-tag">🇺🇾 Uruguai</div>
+  </div>
+
+  <!-- AVISO INVERNO -->
+  <div class="aviso">
+    <strong>⚠ Atenção — Inverno nos Andes</strong>
+    Junho e julho são os meses mais frios da rota. Os Andes entre Salta e San Pedro de Atacama podem ter neve e gelo acima de 4.000m. O trecho do Passo Jama (4.895m) exige equipamento de frio extremo e verificação de condições na data. Já no sul do Brasil e no Uruguai, noites podem passar de 0°C. Planeje proteção térmica e capa de chuva para todo o grupo.
+  </div>
+
+  <!-- ETAPAS -->
+  <div class="section-title">Roteiro etapa por etapa</div>
+
+  <div class="etapas">
+
+    <!-- 1 -->
+    <div class="etapa">
+      <div class="linha"></div>
+      <div class="etapa-num"><div class="dot highlight"></div></div>
+      <div class="etapa-body">
+        <div class="etapa-header">
+          <div class="etapa-trecho">Florianópolis → Foz do Iguaçu</div>
+          <div class="etapa-dias">Dias 1–2</div>
+          <div class="etapa-km">~780 km</div>
+        </div>
+        <div class="etapa-desc">Saída cedo de Floripa pela BR-282 ou BR-470 até Chapecó, depois BR-163 até Cascavel e daí Foz. Pode quebrar o trecho dormindo em Xanxerê, Chapecó ou Cascavel — cidades simples, sem problema pra uma noite.</div>
+        <div class="etapa-dica">Cataratas do Iguaçu: recomendo chegar no final do dia 1 e reservar a manhã do dia 2 inteiro pra visitar o lado brasileiro (e se der, o lado argentino — Parque Nacional Iguazú). É um dos pontos mais impressionantes da viagem inteira.</div>
+        <div class="etapa-sleep">Pernoite: <span class="badge badge-hotel">Hotel em Foz</span></div>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="etapa">
+      <div class="linha"></div>
+      <div class="etapa-num"><div class="dot"></div></div>
+      <div class="etapa-body">
+        <div class="etapa-header">
+          <div class="etapa-trecho">Foz do Iguaçu → Assunção</div>
+          <div class="etapa-dias">Dia 3</div>
+          <div class="etapa-km">~330 km</div>
+        </div>
+        <div class="etapa-desc">Cruzar a Ponte da Amizade para o Paraguai. Ruta 7 cortando o Paraguai de leste a oeste até Assunção — trecho razoavelmente plano, boa estrada. Rota tranquila, dia mais curto para aproveitar a capital paraguaia à tarde e à noite.</div>
+        <div class="etapa-dica">Assunção tem um centro histórico deteriorado mas com charme real — Palácio dos López à beira do rio, Manzana de la Rivera. O bairro de Las Mercedes tem boa gastronomia. Documentação: passaporte obrigatório, moto precisa de CRLV e declaração de saída internacional (DETRAN).</div>
+        <div class="etapa-sleep">Pernoite: <span class="badge badge-pousada">Pousada/hostel em Assunção</span></div>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="etapa">
+      <div class="linha"></div>
+      <div class="etapa-num"><div class="dot"></div></div>
+      <div class="etapa-body">
+        <div class="etapa-header">
+          <div class="etapa-trecho">Assunção → Resistência (Argentina)</div>
+          <div class="etapa-dias">Dias 4–5</div>
+          <div class="etapa-km">~650 km</div>
+        </div>
+        <div class="etapa-desc">Cruzar a Ponte Internacional San Ignacio de Loyola para Clorinda (Argentina) e seguir pela Ruta 11 margeando o Rio Pilcomayo até Resistência, porta de entrada do Gran Chaco. Paisagem que muda completamente: terra vermelha, vegetação seca, calor intenso mesmo no inverno durante o dia.</div>
+        <div class="etapa-dica">Resistência é conhecida como a "cidade das esculturas" — mais de 600 estátuas pelas ruas. Vale uma noite e uma manhã explorando. É o fim da parte mais "civilizada" da rota; daqui em diante entra Chaco.</div>
+        <div class="etapa-sleep">Pernoite: <span class="badge badge-pousada">Pousada em Clorinda ou Resistência</span></div>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="etapa">
+      <div class="linha"></div>
+      <div class="etapa-num"><div class="dot highlight"></div></div>
+      <div class="etapa-body">
+        <div class="etapa-header">
+          <div class="etapa-trecho">Resistência → Salta (via Chaco)</div>
+          <div class="etapa-dias">Dias 6–8</div>
+          <div class="etapa-km">~950 km</div>
+        </div>
+        <div class="etapa-desc">Um dos trechos mais selvagens da viagem. Ruta 16 pelo Chaco até Sáenz Peña, depois para Santiago del Estero e Tucumán, subindo para Salta. Paisagem vai do Chaco seco e quente para os Andes úmidos e depois para a cidade mais bela do noroeste argentino.</div>
+        <div class="etapa-dica">Chaco em junho: dias quentes (20–28°C), noites frias (próximo de 0°C). Estradas longas sem postos — abasteça sempre que puder. Tucumán é uma parada boa pro dia 7. Salta merece tempo: centro histórico colonial preservado, vinhos torrontés, empanadas saltenhas. Reserve uma noite confortável aqui.</div>
+        <div class="etapa-sleep">Pernoite: <span class="badge badge-camp">Camping ou pousada no Chaco</span> <span class="badge badge-hotel">Hotel em Salta</span></div>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="etapa">
+      <div class="linha"></div>
+      <div class="etapa-num"><div class="dot highlight"></div></div>
+      <div class="etapa-body">
+        <div class="etapa-header">
+          <div class="etapa-trecho">Salta → Deserto do Atacama / San Pedro de Atacama (Chile)</div>
+          <div class="etapa-dias">Dias 9–11</div>
+          <div class="etapa-km">~530 km</div>
+        </div>
+        <div class="etapa-desc">Saída de Salta pela Ruta 9 norte até Purmamarca (Valle de Quebrada de Humahuaca — UNESCO) e depois pela Ruta 52 até o Passo de Jama (4.895m). Cruzar para o Chile e descer até San Pedro de Atacama. Trecho de altitude extrema, paisagem lunar, salares, vulcões.</div>
+        <div class="etapa-dica">⚠ CRÍTICO: Em junho/julho, o Passo Jama pode fechar por neve. Verifique sempre na véspera pelo site da CONAF e do Ministério de Obras Públicas chileno. Leve roupa de frio severo para a passagem. San Pedro de Atacama fica a 2.438m — mais ameno. O Observatório ALMA e o Valle de la Luna ficam aqui. Planeje 2 noites em San Pedro.</div>
+        <div class="etapa-sleep">Pernoite: <span class="badge badge-hotel">Hotel em San Pedro de Atacama</span></div>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="etapa">
+      <div class="linha"></div>
+      <div class="etapa-num"><div class="dot"></div></div>
+      <div class="etapa-body">
+        <div class="etapa-header">
+          <div class="etapa-trecho">San Pedro de Atacama → Santiago</div>
+          <div class="etapa-dias">Dias 12–13</div>
+          <div class="etapa-km">~1.700 km ou opção de contornar</div>
+        </div>
+        <div class="etapa-desc">Rota direta pelo Deserto do Atacama descendo pela Ruta 5 (Panamericana chilena) cruzando Calama, Antofagasta, Copiapó, La Serena, até Santiago. São ~1.700 km — trecho mais longo da viagem. Pode fazer em 2 dias dormindo em La Serena, cidade agradável.</div>
+        <div class="etapa-dica">A Panamericana chilena é excelente: piso perfeito, postos a cada 80–100 km, paisagem desértica e depois costeira. Santiago: chegue com pelo menos uma tarde livre. Bairro de Bellavista e Cerro San Cristóbal valem muito.</div>
+        <div class="etapa-sleep">Pernoite: <span class="badge badge-pousada">Pousada em La Serena</span> <span class="badge badge-hotel">Hotel em Santiago</span></div>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="etapa">
+      <div class="linha"></div>
+      <div class="etapa-num"><div class="dot highlight"></div></div>
+      <div class="etapa-body">
+        <div class="etapa-header">
+          <div class="etapa-trecho">Santiago → Mendoza (Argentina)</div>
+          <div class="etapa-dias">Dia 15</div>
+          <div class="etapa-km">~380 km</div>
+        </div>
+        <div class="etapa-desc">Cruzar os Andes pelo Passo Los Libertadores / Túnel Cristo Redentor (3.200m). Um dos cruzamentos de montanha mais icônicos do mundo — vale cada curva. Mendoza a poucos km depois da fronteira. Dia relativamente curto, dedicado à paisagem e ao descanso.</div>
+        <div class="etapa-dica">⚠ Verifique condições do passo em junho — pode ter neve. Mendoza é a capital do vinho argentino (Malbec). Uma noite aqui com uma boa garrafa é obrigatório. Temperatura amena mas noites frias (~3–5°C).</div>
+        <div class="etapa-sleep">Pernoite: <span class="badge badge-hotel">Hotel em Mendoza</span></div>
+      </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="etapa">
+      <div class="linha"></div>
+      <div class="etapa-num"><div class="dot"></div></div>
+      <div class="etapa-body">
+        <div class="etapa-header">
+          <div class="etapa-trecho">Mendoza → Córdoba</div>
+          <div class="etapa-dias">Dias 16–17</div>
+          <div class="etapa-km">~680 km</div>
+        </div>
+        <div class="etapa-desc">Ruta 7 cortando a pampa argentina de Mendoza a San Luis, depois até Córdoba. Trecho plano, vento cruzado característico da pampa. Pode quebrar em San Luis ou Villa Mercedes.</div>
+        <div class="etapa-dica">Córdoba é a segunda maior cidade da Argentina — ótima gastronomia, vida noturna, bairros universitários. A região de Sierras Chicas ao redor é linda e tem alguns dos melhores camping do país. Vale uma tarde explorando o centro histórico colonial.</div>
+        <div class="etapa-sleep">Pernoite: <span class="badge badge-pousada">Pousada em Córdoba</span></div>
+      </div>
+    </div>
+
+    <!-- 9 -->
+    <div class="etapa">
+      <div class="linha"></div>
+      <div class="etapa-num"><div class="dot"></div></div>
+      <div class="etapa-body">
+        <div class="etapa-header">
+          <div class="etapa-trecho">Córdoba → Montevidéu (Uruguai)</div>
+          <div class="etapa-dias">Dias 18–19</div>
+          <div class="etapa-km">~1.050 km + balsa ou ponte</div>
+        </div>
+        <div class="etapa-desc">Ruta 9 de Córdoba até Buenos Aires (630 km), cruzar o Rio da Prata até Montevidéu — balsa rápida de Buenos Aires a Montevidéu (Buquebus, ~2h30). Alternativa: seguir por terra até Colonia del Sacramento e balsa curta (1h). Montevidéu no final do dia 19.</div>
+        <div class="etapa-dica">Buenos Aires merece pelo menos meia-tarde se o tempo permitir — La Boca, San Telmo, Puerto Madero. A balsa para o Uruguai é relativamente barata mas exige reserva antecipada com a moto. Montevidéu: Rambla, Mercado del Puerto, Palacio Salvo.</div>
+        <div class="etapa-sleep">Pernoite: <span class="badge badge-hotel">Hotel em Montevidéu</span></div>
+      </div>
+    </div>
+
+    <!-- 10 -->
+    <div class="etapa">
+      <div class="linha"></div>
+      <div class="etapa-num"><div class="dot"></div></div>
+      <div class="etapa-body">
+        <div class="etapa-header">
+          <div class="etapa-trecho">Montevidéu → Punta del Este</div>
+          <div class="etapa-dias">Dia 20</div>
+          <div class="etapa-km">~140 km</div>
+        </div>
+        <div class="etapa-desc">Rota 1 ou a costeira margeando o Atlântico. Distância curta — dia de descanso e turismo. Punta del Este em julho é na baixa temporada: tranquila, preços acessíveis, fria (~8–12°C). A cidade tem um charme diferente do verão lotado.</div>
+        <div class="etapa-dica">La Mano (escultura na praia), Parada 1 de Playa Brava, o centro com os faróis. Jantar de frutos do mar e descanso merecido — a viagem está quase acabando.</div>
+        <div class="etapa-sleep">Pernoite: <span class="badge badge-pousada">Pousada em Punta del Este</span></div>
+      </div>
+    </div>
+
+    <!-- 11 -->
+    <div class="etapa">
+      <div class="linha"></div>
+      <div class="etapa-num"><div class="dot"></div></div>
+      <div class="etapa-body">
+        <div class="etapa-header">
+          <div class="etapa-trecho">Punta del Este → Porto Alegre</div>
+          <div class="etapa-dias">Dias 21–22</div>
+          <div class="etapa-km">~760 km</div>
+        </div>
+        <div class="etapa-desc">Ruta 9 uruguaia até Chuy (fronteira com Brasil) e depois BR-471 até Rio Grande, Pelotas e Porto Alegre pela BR-116. Paisagem gaúcha com campos e coxilhas.</div>
+        <div class="etapa-dica">Chuy / Chuí: fronteira simples, ótimo lugar pra abastecer no Uruguai (combustível mais barato). Porto Alegre: noite de descanso real — hotel decente, churrasco gaúcho, dormir bem antes do trecho final.</div>
+        <div class="etapa-sleep">Pernoite: <span class="badge badge-hotel">Hotel em Porto Alegre</span></div>
+      </div>
+    </div>
+
+    <!-- 12 -->
+    <div class="etapa">
+      <div class="etapa-num"><div class="dot highlight"></div></div>
+      <div class="etapa-body">
+        <div class="etapa-header">
+          <div class="etapa-trecho">Porto Alegre → Florianópolis</div>
+          <div class="etapa-dias">Dia 23</div>
+          <div class="etapa-km">~480 km</div>
+        </div>
+        <div class="etapa-desc">BR-101 de volta pra casa. Trecho conhecido, tranquilo. Chegada em Floripa — fim de uma das maiores aventuras da vida.</div>
+        <div class="etapa-sleep">Chegada em casa 🏠</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RESUMO -->
+  <div class="section-title">Resumo da rota</div>
+  <div class="resumo-grid">
+    <div class="resumo-item">
+      <div class="resumo-label">Km totais</div>
+      <div class="resumo-valor">~8.500</div>
+      <div class="resumo-sub">+ balsa Rio da Prata</div>
+    </div>
+    <div class="resumo-item">
+      <div class="resumo-label">Dias de viagem</div>
+      <div class="resumo-valor">23–25</div>
+      <div class="resumo-sub">ritmo 7–8h/dia</div>
+    </div>
+    <div class="resumo-item">
+      <div class="resumo-label">Altitude máxima</div>
+      <div class="resumo-valor">4.895m</div>
+      <div class="resumo-sub">Passo Jama (AR→CL)</div>
+    </div>
+    <div class="resumo-item">
+      <div class="resumo-label">Países</div>
+      <div class="resumo-valor">5</div>
+      <div class="resumo-sub">BR · PY · AR · CL · UY</div>
+    </div>
+    <div class="resumo-item">
+      <div class="resumo-label">Km médio/dia</div>
+      <div class="resumo-valor">~370</div>
+      <div class="resumo-sub">respeitando 7–8h</div>
+    </div>
+    <div class="resumo-item">
+      <div class="resumo-label">Dias folga/turismo</div>
+      <div class="resumo-valor">4–5</div>
+      <div class="resumo-sub">embutidos na rota</div>
+    </div>
+  </div>
+
+  <!-- CHECKLIST -->
+  <div class="section-title">Preparativos essenciais</div>
+  <div class="check-grid">
+    <div class="check-item"><span class="check-icon">📄</span><div><strong>Documentos:</strong> Passaporte, CRLV, carteira internacional de habilitação, seguro obrigatório (SOAT) nos países que exigem, carta verde do seguro.</div></div>
+    <div class="check-item"><span class="check-icon">🧥</span><div><strong>Equipamento de frio:</strong> Base térmica, jaqueta com proteção e forro de inverno, balaclava, luvas de frio, cobertura impermeável. Essencial para Andes e noites no sul.</div></div>
+    <div class="check-item"><span class="check-icon">⛺</span><div><strong>Camping:</strong> Barraca 3 estações (mínimo), saco de dormir -5°C ou mais, colchonete isolante. Muitos campings na rota têm banheiro e chuveiro.</div></div>
+    <div class="check-item"><span class="check-icon">🔧</span><div><strong>Kit mecânico:</strong> Câmaras sobressalentes, ferramentas básicas, corrente reserva se aplicável, arame, fita veda-rosca, selante de pneu, cabo de acelerador.</div></div>
+    <div class="check-item"><span class="check-icon">💊</span><div><strong>Saúde:</strong> Remédio pra mal de altitude (acetazolamida — prescrição médica), primeiros socorros, protetor solar FPS 70+ (altitude e deserto dobram a exposição).</div></div>
+    <div class="check-item"><span class="check-icon">💳</span><div><strong>Dinheiro:</strong> Dólar físico funciona em todos os países da rota. Cartão internacional Visa/Master. Peso argentino: comprar no câmbio blue em Buenos Aires ou Mendoza.</div></div>
+    <div class="check-item"><span class="check-icon">📡</span><div><strong>Comunicação:</strong> Chip internacional ou eSIM regional (Airalo, HolaSIM). WhatsApp funciona em todos os países. Download offline de mapas no Maps.me ou Google Maps.</div></div>
+    <div class="check-item"><span class="check-icon">🏍️</span><div><strong>Moto:</strong> Revisão completa antes da viagem (freios, pneus, corrente, filtros, fluidos). Mala ou bau traseiro + alforges laterais. Tank bag pra fácil acesso.</div></div>
+  </div>
+
+  <!-- NOTA FINAL -->
+  <div class="aviso" style="margin-top: 40px; border-color: rgba(232,160,32,0.2); background: rgba(232,160,32,0.04); color: #a09b92;">
+    <strong>📝 Próximos passos no planejamento</strong>
+    Este é o esqueleto da rota. Conforme você for detalhando — datas exatas, número de motos/pessoas, orçamento, tipo de moto — posso ir ajustando cada etapa com: hospedagens específicas com preço, campings com GPS, pontos de abastecimento críticos, previsão de gastos por país, e roteiro dia a dia detalhado.
+  </div>
+
+</main>
+
+<footer>
+  Roteiro gerado com Claude &nbsp;·&nbsp; Arena Avenida Beach — Florianópolis, SC &nbsp;·&nbsp; Viagem planejada para Inverno 2026
+</footer>
+
+</body>
+</html>
